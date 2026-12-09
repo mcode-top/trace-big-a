@@ -101,3 +101,28 @@ node --check static/app.js
 - 分红目前由用户按实际到账记录；自动抓取公告并匹配除权持仓未纳入本次范围。
 - 早期 `register.html` 为未使用模板；系统实际仍是单管理员账号模式。
 
+## Docker 部署
+
+项目提供 `Dockerfile`、`docker-compose.yml` 和 `deploy.sh`。容器使用单 Gunicorn Worker 和多线程，避免重复启动调度器；SQLite 数据通过 `./data` 挂载持久化。
+
+服务器首次部署：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/mcode-top/trace-big-a/master/deploy.sh -o deploy.sh
+sudo APP_DIR=/opt/trace-big-a PORT=3000 bash deploy.sh
+```
+
+已有部署更新：
+
+```bash
+sudo APP_DIR=/opt/trace-big-a PORT=3000 bash /opt/trace-big-a/deploy.sh
+```
+
+如果服务器上已有旧业务容器，可指定需要停止的容器名：
+
+```bash
+sudo OLD_CONTAINER=旧容器名 APP_DIR=/opt/trace-big-a PORT=3000 bash deploy.sh
+```
+
+首次没有 `.env` 时，脚本会自动生成随机 Flask Secret 和管理员密码，并在终端显示一次管理员密码。请立即保存。
+

@@ -1,0 +1,38 @@
+services:
+  trace-big-a:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: trace-big-a:local
+    container_name: trace-big-a
+    init: true
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "${TRACE_HTTP_PORT:-3000}:8765"
+    volumes:
+      - ./data:/app/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/api/health', timeout=3)"
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
