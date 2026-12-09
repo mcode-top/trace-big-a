@@ -1,0 +1,10 @@
+- generic [ref=e2]:
+  - heading "📊 大A监控" [level=1] [ref=e3]
+  - generic [ref=e4]: Please log in to access this page.
+  - generic [ref=e5]:
+    - generic [ref=e6]: 用户名
+    - textbox [active] [ref=e7]
+    - generic [ref=e8]: 密码
+    - textbox [ref=e9]
+    - button "登录" [ref=e10] [cursor=pointer]
+  - generic [ref=e11]: 单账号模式 · 账号密码由环境变量 TRACE_ADMIN_* 配置

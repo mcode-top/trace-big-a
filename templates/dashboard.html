@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>大A监控 - 资产与持仓看板</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- TradingView Lightweight Charts 4.2.0 (本地静态，CDN 漂移风险已排除) -->
+<script src="{{ url_for('static', filename='lightweight-charts.standalone.production.js') }}?v=4.2.0"></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}?v=4">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">📊 大A监控</div>
+  <div class="status">
+    <span id="scan-status" class="pill pill-ok">扫描中</span>
+    <span id="last-scan" class="muted">上次扫描: --</span>
+    <span id="user-info" class="user-chip">👤 {{ current_user.username }}</span>
+    <form method="post" action="{{ url_for('auth.logout') }}" style="display:inline">
+      <button class="link-btn" type="submit">退出</button>
+    </form>
+  </div>
+</header>
+
+<main>
+  <!-- 左侧：自选股列表 -->
+  <section class="col-left">
+    <div class="panel">
+      <div class="panel-header">
+        <h3>🎯 自选资产</h3>
+        <button id="btn-add-stock" class="btn-small">+ 添加</button>
+      </div>
+      <div id="stock-list" class="stock-list"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <h3>⚡ 告警历史</h3>
+        <a href="{{ url_for('alerts.page') }}" class="link-btn">查看全部 →</a>
+      </div>
+      <div id="alert-list" class="alert-list"></div>
+    </div>
+  </section>
+
+  <!-- 右侧：行情 + K线图 -->
+  <section class="col-right">
+    <!-- 持仓与 N+1 结算 -->
+    <div class="panel">
+      <div class="panel-header">
+        <div>
+          <h3>💼 持仓与 N+1 结算</h3>
+          <div class="panel-subtitle">下一估值日确认 · 费用与分红计入净收益</div>
+        </div>
+        <div class="panel-actions">
+          <button id="btn-add-trade" class="btn-primary">+ 记录买入</button>
+          <button id="btn-run-settlement" class="btn-small">立即结算</button>
+        </div>
+      </div>
+      <div id="portfolio-summary" class="portfolio-summary"></div>
+      <div id="holdings-list" class="holdings-list"></div>
+    </div>
+
+    <!-- 实时行情卡片 -->
+    <div class="panel">
+      <div class="panel-header">
+        <h3 id="chart-title">📈 行情</h3>
+        <div class="quote-legend">
+          <span class="muted">涨红 · 跌绿（A股）</span>
+        </div>
+      </div>
+      <div id="quote-cards" class="quote-cards"></div>
+    </div>
+
+    <!-- K线图面板 -->
+    <div class="panel panel-chart">
+      <div class="panel-header">
+        <h3 id="chart-title-k">📊 K线图</h3>
+        <div class="chart-controls">
+          <button class="chart-tab active" data-range="minute">分时</button>
+          <button class="chart-tab" data-range="daily">日K</button>
+          <span id="chart-info" class="muted" style="margin-left:12px">— 选择左侧资产 —</span>
+        </div>
+      </div>
+      <div id="tv-chart" class="tv-chart"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <h3>📋 全部条件一览</h3>
+      </div>
+      <div id="condition-table" class="condition-table"></div>
+    </div>
+  </section>
+</main>
+
+<!-- 添加资产弹窗 -->
+<div id="modal-stock" class="modal hidden">
+  <div class="modal-box">
+    <h3>添加自选资产</h3>
+    <label>资产类型</label>
+    <select id="inp-asset-type">
+      <option value="stock">股票</option>
+      <option value="etf">ETF</option>
+      <option value="fund">场外基金</option>
+    </select>
+    <label>资产代码</label>
+    <input id="inp-code" placeholder="如 600519 或 000001">
+    <label>显示名称（可选）</label>
+    <input id="inp-name" placeholder="留空则用代码">
+    <label>市场（可选）</label>
+    <select id="inp-market">
+      <option value="auto">自动</option>
+      <option value="SH">沪市</option>
+      <option value="SZ">深市</option>
+      <option value="BJ">北交所</option>
+    </select>
+    <label>备注</label>
+    <input id="inp-note" placeholder="可选">
+    <div class="modal-actions">
+      <button class="btn-small" id="btn-stock-cancel">取消</button>
+      <button class="btn-primary" id="btn-stock-save">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- 记录买入弹窗 -->
+<div id="modal-trade" class="modal hidden">
+  <div class="modal-box modal-box-wide">
+    <h3 id="trade-title">记录买入</h3>
+    <input id="trade-side" type="hidden" value="buy">
+    <div class="form-grid">
+      <div>
+        <label>资产类型</label>
+        <select id="trade-asset-type">
+          <option value="stock">股票</option>
+          <option value="etf">ETF</option>
+          <option value="fund">场外基金</option>
+        </select>
+      </div>
+      <div>
+        <label>代码</label>
+        <input id="trade-code" placeholder="6 位代码">
+      </div>
+      <div>
+        <label>名称（可选）</label>
+        <input id="trade-name" placeholder="留空则用代码">
+      </div>
+      <div>
+        <label>成交日期</label>
+        <input id="trade-date" type="date">
+      </div>
+      <div>
+        <label>数量 / 份额</label>
+        <input id="trade-quantity" type="number" min="0" step="0.000001" value="5000">
+      </div>
+      <div>
+        <label>初始成交价 / 净值</label>
+        <input id="trade-price" type="number" min="0" step="0.000001" placeholder="如 1.2000">
+      </div>
+      <div>
+        <label>成交金额（可选，元）</label>
+        <input id="trade-amount" type="number" min="0" step="0.01" placeholder="填此项可换算份额">
+      </div>
+      <div>
+        <label>费率（%）</label>
+        <input id="trade-fee-rate" type="number" min="0" step="0.0001" value="0.03">
+      </div>
+      <div>
+        <label>固定费用（元）</label>
+        <input id="trade-fixed-fee" type="number" min="0" step="0.01" value="0">
+      </div>
+    </div>
+    <p class="form-hint">数量和成交金额二选一。金额指未含费用的成交金额；买入费用会进入成本。场外基金按成交日之后第一个已发布净值结算。</p>
+    <div class="modal-actions">
+      <button class="btn-small" id="btn-trade-cancel">取消</button>
+      <button class="btn-primary" id="btn-trade-save">确认入账</button>
+    </div>
+  </div>
+</div>
+
+<!-- 分红弹窗 -->
+<div id="modal-dividend" class="modal hidden">
+  <div class="modal-box modal-box-wide">
+    <h3 id="dividend-title">记录分红</h3>
+    <div class="form-grid">
+      <div>
+        <label>每份分红（元）</label>
+        <input id="dividend-per-unit" type="number" min="0" step="0.000001">
+      </div>
+      <div>
+        <label>计息数量</label>
+        <input id="dividend-quantity" type="number" min="0" step="0.000001">
+      </div>
+      <div>
+        <label>除权日期</label>
+        <input id="dividend-ex-date" type="date">
+      </div>
+      <div>
+        <label>派息日期</label>
+        <input id="dividend-pay-date" type="date">
+      </div>
+      <div>
+        <label>分红费用（元）</label>
+        <input id="dividend-fees" type="number" min="0" step="0.01" value="0">
+      </div>
+      <div>
+        <label class="checkbox-label">
+          <input id="dividend-reinvest" type="checkbox"> 红利再投
+        </label>
+      </div>
+      <div id="reinvest-price-wrap" class="hidden">
+        <label>再投净值</label>
+        <input id="dividend-reinvest-price" type="number" min="0" step="0.000001">
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-small" id="btn-dividend-cancel">取消</button>
+      <button class="btn-primary" id="btn-dividend-save">确认入账</button>
+    </div>
+  </div>
+</div>
+
+<!-- 添加条件弹窗 -->
+<div id="modal-condition" class="modal hidden">
+  <div class="modal-box">
+    <h3>添加告警条件</h3>
+    <label>条件类型</label>
+    <select id="inp-cond-type">
+      <option value="price_lt">价格低于（跌破）</option>
+      <option value="price_gt">价格高于（突破）</option>
+      <option value="pct_change_lt">涨跌幅低于（跌幅）%</option>
+      <option value="pct_change_gt">涨跌幅高于（涨幅）%</option>
+      <option value="volume_ratio_gt">量比大于</option>
+    </select>
+    <label>阈值</label>
+    <input id="inp-cond-value" type="number" step="any" placeholder="如 1500 或 -3">
+    <div class="modal-actions">
+      <button class="btn-small" id="btn-cond-cancel">取消</button>
+      <button class="btn-primary" id="btn-cond-save">保存</button>
+    </div>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='app.js') }}?v=4"></script>
+</body>
+</html>

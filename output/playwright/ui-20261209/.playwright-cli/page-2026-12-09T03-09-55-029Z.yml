@@ -1,0 +1,45 @@
+- generic [active] [ref=f2e1]:
+  - banner [ref=f2e2]:
+    - generic [ref=f2e3]: 📊 大A监控
+    - generic [ref=f2e4]:
+      - generic [ref=f2e5]: 扫描中
+      - button "退出" [ref=f2e7] [cursor=pointer]
+  - main [ref=f2e8]:
+    - generic [ref=f2e9]:
+      - generic [ref=f2e11]:
+        - heading "🎯 自选资产" [level=3] [ref=f2e12]
+        - button "+ 添加" [ref=f2e13] [cursor=pointer]
+      - generic [ref=f2e15]:
+        - heading "⚡ 告警历史" [level=3] [ref=f2e16]
+        - link "查看全部 →" [ref=f2e17] [cursor=pointer]:
+          - /url: /alerts
+    - generic [ref=f2e18]:
+      - generic [ref=f2e20]:
+        - generic [ref=f2e21]:
+          - heading "💼 持仓与 N+1 结算" [level=3] [ref=f2e22]
+          - generic [ref=f2e23]: 下一估值日确认 · 费用与分红计入净收益
+        - generic [ref=f2e24]:
+          - button "+ 记录买入" [ref=f2e25] [cursor=pointer]
+          - button "立即结算" [ref=f2e26] [cursor=pointer]
+      - generic [ref=f2e28]:
+        - heading "📈 行情" [level=3] [ref=f2e29]
+        - generic [ref=f2e30]: 涨红 · 跌绿（A股）
+      - generic [ref=f2e31]:
+        - generic [ref=f2e32]:
+          - heading "📊 K线图" [level=3] [ref=f2e33]
+          - generic [ref=f2e34]:
+            - button "分时" [ref=f2e35] [cursor=pointer]
+            - button "日K" [ref=f2e36] [cursor=pointer]
+            - generic [ref=f2e37]: — 选择左侧股票 —
+        - table [ref=f2e40]:
+          - row [ref=f2e41]:
+            - cell
+            - cell [ref=f2e42]:
+              - link "Charting by TradingView" [ref=f2e46] [cursor=pointer]:
+                - /url: https://www.tradingview.com/?utm_medium=lwc-link&utm_campaign=lwc-chart&utm_source=127.0.0.1/
+            - cell [ref=f2e51]
+          - row [ref=f2e55]:
+            - cell
+            - cell [ref=f2e56]
+            - cell [ref=f2e60]
+      - heading "📋 全部条件一览" [level=3] [ref=f2e65]

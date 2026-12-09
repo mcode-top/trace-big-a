@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>登录 - 大A监控</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}?v=2">
+<style>
+body { display:flex; align-items:center; justify-content:center; min-height:100vh; background:var(--bg); }
+.login-card { background:#fff; padding:32px 40px; border-radius:12px; box-shadow:0 4px 24px rgba(0,0,0,.08); width:360px; }
+.login-card h1 { margin:0 0 24px; font-size:20px; text-align:center; }
+.login-card label { display:block; margin:12px 0 6px; font-size:13px; color:var(--text-muted); }
+.login-card input { width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:6px; font-size:14px; box-sizing:border-box; }
+.login-card input:focus { outline:none; border-color:var(--primary); }
+.login-card button[type=submit] { width:100%; padding:10px; margin-top:20px; background:var(--primary); color:#fff; border:none; border-radius:6px; font-size:15px; cursor:pointer; }
+.login-card .err { color:#e63946; font-size:13px; margin-top:8px; text-align:center; }
+.login-card .hint { margin-top:16px; font-size:12px; color:var(--text-muted); text-align:center; }
+</style>
+</head>
+<body>
+<div class="login-card">
+  <h1>📊 大A监控</h1>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for cat, msg in messages %}
+        <div class="err">{{ msg }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+  <form method="post">
+    <label>用户名</label>
+    <input name="username" required autofocus>
+    <label>密码</label>
+    <input name="password" type="password" required>
+    <button type="submit">登录</button>
+  </form>
+  <div class="hint">单账号模式 · 账号密码由环境变量 TRACE_ADMIN_* 配置</div>
+</div>
+</body>
+</html>

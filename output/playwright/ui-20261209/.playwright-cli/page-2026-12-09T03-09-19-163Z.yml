@@ -1,0 +1,232 @@
+- generic [ref=f1e1]:
+  - banner [ref=f1e2]:
+    - generic [ref=f1e3]: 📊 大A监控
+    - generic [ref=f1e4]:
+      - generic [ref=f1e5]: 等待首轮扫描
+      - generic [ref=f1e6]: "上次扫描: --"
+      - generic [ref=f1e7]: 👤 admin
+      - button "退出" [ref=f1e9] [cursor=pointer]
+  - main [ref=f1e10]:
+    - generic [ref=f1e11]:
+      - generic [ref=f1e12]:
+        - generic [ref=f1e13]:
+          - heading "🎯 自选资产" [level=3] [ref=f1e14]
+          - button "+ 添加" [ref=f1e15] [cursor=pointer]
+        - generic [ref=f1e16]:
+          - generic [ref=f1e17] [cursor=pointer]:
+            - generic [ref=f1e18]:
+              - text: "600519"
+              - generic [ref=f1e19]: 股票
+              - text: 贵州茅台
+            - generic [ref=f1e20]: "--"
+            - generic [ref=f1e21]:
+              - button "+条件" [ref=f1e22]
+              - button "⏸" [ref=f1e23]
+              - button "✕" [ref=f1e24]
+          - generic [ref=f1e25] [cursor=pointer]:
+            - generic [ref=f1e26]:
+              - text: "000001"
+              - generic [ref=f1e27]: 基金
+              - text: 华夏成长混合
+            - generic [ref=f1e28]:
+              - text: "1.0440"
+              - generic [ref=f1e29]: 0.00%
+            - generic [ref=f1e30]:
+              - button "+条件" [ref=f1e31]
+              - button "⏸" [ref=f1e32]
+              - button "✕" [ref=f1e33]
+      - generic [ref=f1e34]:
+        - generic [ref=f1e35]:
+          - heading "⚡ 告警历史" [level=3] [ref=f1e36]
+          - link "查看全部 →" [ref=f1e37] [cursor=pointer]:
+            - /url: /alerts
+        - generic [ref=f1e38]: 暂无告警
+    - generic [ref=f1e40]:
+      - generic [ref=f1e41]:
+        - generic [ref=f1e42]:
+          - generic [ref=f1e43]:
+            - heading "💼 持仓与 N+1 结算" [level=3] [ref=f1e44]
+            - generic [ref=f1e45]: 下一估值日确认 · 费用与分红计入净收益
+          - generic [ref=f1e46]:
+            - button "+ 记录买入" [active] [ref=f1e47] [cursor=pointer]
+            - button "立即结算" [ref=f1e48] [cursor=pointer]
+        - generic [ref=f1e49]:
+          - generic [ref=f1e50]:
+            - generic [ref=f1e51]: 持仓成本
+            - strong [ref=f1e52]: ¥155,150.10
+          - generic [ref=f1e53]:
+            - generic [ref=f1e54]: 当前市值
+            - strong [ref=f1e55]: ¥156,720.00
+          - generic [ref=f1e56]:
+            - generic [ref=f1e57]: 总净收益
+            - strong [ref=f1e58]: ¥1,669.90
+          - generic [ref=f1e59]:
+            - generic [ref=f1e60]: 累计分红
+            - strong [ref=f1e61]: ¥100.00
+          - generic [ref=f1e62]:
+            - generic [ref=f1e63]: 累计费用
+            - strong [ref=f1e64]: ¥50.10
+          - generic [ref=f1e65]:
+            - generic [ref=f1e66]: 待结算
+            - strong [ref=f1e67]: 2 笔
+        - generic [ref=f1e68]:
+          - generic [ref=f1e69]:
+            - generic [ref=f1e70]:
+              - generic [ref=f1e71]:
+                - text: 贵州茅台
+                - generic [ref=f1e72]: 股票
+                - text: "600519"
+              - generic [ref=f1e73]: 100 股
+            - generic [ref=f1e74]:
+              - generic [ref=f1e75]:
+                - generic [ref=f1e76]: 最新价
+                - strong [ref=f1e77]: "1515.00"
+                - generic [ref=f1e78]: 2026-12-08
+              - generic [ref=f1e79]:
+                - generic [ref=f1e80]: 持仓成本
+                - strong [ref=f1e81]: ¥150,045.00
+                - generic [ref=f1e82]: 均价 1500.45
+              - generic [ref=f1e83]:
+                - generic [ref=f1e84]: 当前市值
+                - strong [ref=f1e85]: ¥151,500.00
+              - generic [ref=f1e86]:
+                - generic [ref=f1e87]: 未实现收益
+                - strong [ref=f1e88]: ¥1,455.00
+              - generic [ref=f1e89]:
+                - generic [ref=f1e90]: 已实现收益
+                - strong [ref=f1e91]: ¥0.00
+              - generic [ref=f1e92]:
+                - generic [ref=f1e93]: 分红收入
+                - strong [ref=f1e94]: ¥0.00
+            - generic [ref=f1e95]:
+              - generic [ref=f1e96]: N+1 待结算 1 笔 · 预计 2026-12-09
+              - generic [ref=f1e97]:
+                - button "记录分红" [ref=f1e98] [cursor=pointer]
+                - button "卖出" [ref=f1e99] [cursor=pointer]
+          - generic [ref=f1e100]:
+            - generic [ref=f1e101]:
+              - generic [ref=f1e102]:
+                - text: 华夏成长混合
+                - generic [ref=f1e103]: 基金
+                - text: "000001"
+              - generic [ref=f1e104]: 5,000 份
+            - generic [ref=f1e105]:
+              - generic [ref=f1e106]:
+                - generic [ref=f1e107]: 最新价
+                - strong [ref=f1e108]: "1.0440"
+                - generic [ref=f1e109]: 2026-12-08
+              - generic [ref=f1e110]:
+                - generic [ref=f1e111]: 持仓成本
+                - strong [ref=f1e112]: ¥5,105.10
+                - generic [ref=f1e113]: 均价 1.0210
+              - generic [ref=f1e114]:
+                - generic [ref=f1e115]: 当前市值
+                - strong [ref=f1e116]: ¥5,220.00
+              - generic [ref=f1e117]:
+                - generic [ref=f1e118]: 未实现收益
+                - strong [ref=f1e119]: ¥114.90
+              - generic [ref=f1e120]:
+                - generic [ref=f1e121]: 已实现收益
+                - strong [ref=f1e122]: ¥0.00
+              - generic [ref=f1e123]:
+                - generic [ref=f1e124]: 分红收入
+                - strong [ref=f1e125]: ¥100.00
+            - generic [ref=f1e126]:
+              - generic [ref=f1e127]: N+1 待结算 1 笔 · 预计 2026-12-08
+              - generic [ref=f1e128]:
+                - button "记录分红" [ref=f1e129] [cursor=pointer]
+                - button "卖出" [ref=f1e130] [cursor=pointer]
+      - generic [ref=f1e131]:
+        - generic [ref=f1e132]:
+          - heading "📈 行情" [level=3] [ref=f1e133]
+          - generic [ref=f1e134]: 涨红 · 跌绿（A股）
+        - generic [ref=f1e135]:
+          - generic [ref=f1e136]:
+            - generic [ref=f1e137]:
+              - generic [ref=f1e138]:
+                - text: 贵州茅台
+                - generic [ref=f1e139]: 股票
+                - text: "600519"
+              - generic [ref=f1e140]: 数据过期
+            - generic [ref=f1e141]: "--"
+            - generic [ref=f1e142]:
+              - generic [ref=f1e143]: "涨跌: --"
+              - generic [ref=f1e144]: 昨收 --
+          - generic [ref=f1e145]:
+            - generic [ref=f1e146]:
+              - generic [ref=f1e147]:
+                - text: 华夏成长混合
+                - generic [ref=f1e148]: 基金
+                - text: "000001"
+              - generic [ref=f1e149]: 实时
+            - generic [ref=f1e150]: "1.0440"
+            - generic [ref=f1e151]:
+              - generic [ref=f1e152]: 0.00%
+              - generic [ref=f1e153]: 昨收 1.0440
+            - generic [ref=f1e154]: 扫描 11:09:08 AM
+      - generic [ref=f1e156]:
+        - generic [ref=f1e157]:
+          - heading "📊 K线图" [level=3] [ref=f1e158]
+          - generic [ref=f1e159]:
+            - button "分时" [ref=f1e160] [cursor=pointer]
+            - button "日K" [ref=f1e161] [cursor=pointer]
+            - generic [ref=f1e162]: — 选择左侧股票 —
+        - table [ref=f1e165]:
+          - row [ref=f1e166]:
+            - cell
+            - cell [ref=f1e167]:
+              - link "Charting by TradingView" [ref=f1e171] [cursor=pointer]:
+                - /url: https://www.tradingview.com/?utm_medium=lwc-link&utm_campaign=lwc-chart&utm_source=127.0.0.1/
+            - cell [ref=f1e176]
+          - row [ref=f1e180]:
+            - cell
+            - cell [ref=f1e181]
+            - cell [ref=f1e185]
+      - generic [ref=f1e188]:
+        - heading "📋 全部条件一览" [level=3] [ref=f1e190]
+        - generic [ref=f1e191]:
+          - row [ref=f1e192]:
+            - columnheader "股票" [ref=f1e193]
+            - columnheader "条件" [ref=f1e194]
+            - columnheader "阈值" [ref=f1e195]
+            - columnheader "状态" [ref=f1e196]
+            - columnheader "操作" [ref=f1e197]
+          - row [ref=f1e198]:
+            - cell "还没有条件，点股票旁的 [+条件] 添加" [ref=f1e199]
+  - generic [ref=f1e201]:
+    - heading "记录买入" [level=3] [ref=f1e202]
+    - generic [ref=f1e203]:
+      - generic [ref=f1e204]:
+        - generic [ref=f1e205]: 资产类型
+        - combobox [ref=f1e206]:
+          - option "股票" [selected]
+          - option "ETF"
+          - option "场外基金"
+      - generic [ref=f1e207]:
+        - generic [ref=f1e208]: 代码
+        - textbox "6 位代码" [ref=f1e209]
+      - generic [ref=f1e210]:
+        - generic [ref=f1e211]: 名称（可选）
+        - textbox "留空则用代码" [ref=f1e212]
+      - generic [ref=f1e213]:
+        - generic [ref=f1e214]: 成交日期
+        - textbox [ref=f1e215]: 2026-12-09
+      - generic [ref=f1e216]:
+        - generic [ref=f1e217]: 数量 / 份额
+        - spinbutton [ref=f1e218]: "5000"
+      - generic [ref=f1e219]:
+        - generic [ref=f1e220]: 初始成交价 / 净值
+        - spinbutton "如 1.2000" [ref=f1e221]
+      - generic [ref=f1e222]:
+        - generic [ref=f1e223]: 成交金额（可选，元）
+        - spinbutton "填此项可换算份额" [ref=f1e224]
+      - generic [ref=f1e225]:
+        - generic [ref=f1e226]: 费率（%）
+        - spinbutton [ref=f1e227]: "0.03"
+      - generic [ref=f1e228]:
+        - generic [ref=f1e229]: 固定费用（元）
+        - spinbutton [ref=f1e230]: "0"
+    - paragraph [ref=f1e231]: 数量和成交金额二选一。金额指未含费用的成交金额；买入费用会进入成本。场外基金按成交日之后第一个已发布净值结算。
+    - generic [ref=f1e232]:
+      - button "取消" [ref=f1e233] [cursor=pointer]
+      - button "确认入账" [ref=f1e234] [cursor=pointer]
